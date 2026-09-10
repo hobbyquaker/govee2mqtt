@@ -64,7 +64,7 @@ describe('discoveryModel', () => {
         assert.equal(dev.components.light.val_tpl, undefined);
         assert.match(dev.components.light.stat_val_tpl, /value == 'true'/);
         assert.match(dev.components.light.rgb_val_tpl, /from_json/);
-        assert.match(dev.availability[1].avty_tpl, /value == 'true'/);
+        assert.match(dev.availability[1].val_tpl, /value == 'true'/);
     });
 
     test('no devices → bridge only', () => {
