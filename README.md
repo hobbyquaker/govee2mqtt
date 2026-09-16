@@ -1,5 +1,7 @@
 # govee2mqtt
 
+[![mqtt-smarthome](https://img.shields.io/badge/mqtt-smarthome-blue.svg)](https://github.com/mqtt-smarthome/mqtt-smarthome)
+
 Interface between **Govee** WiFi lights and MQTT, following the
 [mqtt-smarthome](https://github.com/mqtt-smarthome/mqtt-smarthome) convention, with Home Assistant
 discovery. Built on [mqtt-interfaces-core](https://github.com/hobbyquaker/mqtt-interfaces-core).
