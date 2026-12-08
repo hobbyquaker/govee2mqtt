@@ -67,6 +67,21 @@ describe('discoveryModel', () => {
         assert.match(dev.availability[1].val_tpl, /value == 'true'/);
     });
 
+    test('colour temperature 0 and an empty scene render empty, never None', () => {
+        // Home Assistant skips an empty rendering; 'None' reaches int() and throws ValueError
+        const json = discoveryModel({name: 'g', devices: [DEVICE]})[1].components.light;
+        assert.equal(json.clr_temp_val_tpl, "{{ value_json.val if value_json.val else '' }}");
+        assert.equal(json.fx_val_tpl, "{{ value_json.val if value_json.val else '' }}");
+        const plain = discoveryModel({name: 'g', devices: [DEVICE], jsonPayloads: false})[1].components.light;
+        // a plain payload is the text '0', which is truthy: compare as a number
+        assert.equal(plain.clr_temp_val_tpl, "{{ value if (value | int(0)) > 0 else '' }}");
+        assert.equal(plain.fx_val_tpl, "{{ value if value else '' }}");
+        for (const light of [json, plain]) {
+            assert.doesNotMatch(light.clr_temp_val_tpl, /None/);
+            assert.doesNotMatch(light.fx_val_tpl, /None/);
+        }
+    });
+
     test('no devices → bridge only', () => {
         assert.equal(discoveryModel({name: 'g', devices: []}).length, 1);
     });
