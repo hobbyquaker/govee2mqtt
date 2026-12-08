@@ -39,12 +39,14 @@ describe('discoveryModel', () => {
         assert.equal(light.stat_t, 'govee/status/hexa/power');
         assert.equal(light.cmd_t, 'govee/set/hexa/power');
         assert.equal(light.val_tpl, undefined);
-        assert.match(light.stat_val_tpl, /value_json\.val/);
+        assert.equal(light.stat_val_tpl, "{{ 'true' if value_json.val else 'false' }}");
         assert.equal(light.pl_on, 'true');
+        assert.equal(light.pl_off, 'false');
         assert.equal(light.bri_cmd_t, 'govee/set/hexa/brightness');
         assert.equal(light.bri_scl, 100);
         assert.equal(light.rgb_val_tpl, '{{ value_json.val.r }},{{ value_json.val.g }},{{ value_json.val.b }}');
-        assert.equal(light.clr_temp_kelvin, true);
+        assert.equal(light.clr_temp_k, true);
+        assert.equal(light.clr_temp_kelvin, undefined);
         assert.equal(light.min_kelvin, 2000);
         assert.deepEqual(light.fx_list, ['matrix', 'sunset_glow']);
         assert.equal(light.fx_cmd_t, 'govee/set/hexa/scene');
@@ -62,7 +64,9 @@ describe('discoveryModel', () => {
         assert.equal(dev.components.light.fx_list, undefined);
         assert.equal(dev.components.music, undefined);
         assert.equal(dev.components.light.val_tpl, undefined);
-        assert.match(dev.components.light.stat_val_tpl, /value == 'true'/);
+        // the plain payload already is pl_on/pl_off
+        assert.equal(dev.components.light.stat_val_tpl, undefined);
+        assert.equal(dev.components.light.clr_temp_k, true);
         assert.match(dev.components.light.rgb_val_tpl, /from_json/);
         assert.match(dev.availability[1].val_tpl, /value == 'true'/);
     });
