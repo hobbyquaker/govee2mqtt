@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.3
+
+### Fixed
+
+- **Home Assistant never showed whether a light was on or off.** The light's state template
+  rendered `ON`/`OFF`, but Home Assistant compares the rendered state with `payload_on`/`payload_off`,
+  which are `true`/`false` here (the words the `power` command takes), so no state ever matched. The
+  template now renders `true`/`false`; with `--no-json-payloads` the plain payload already is that and
+  the template is gone.
+- **Home Assistant read the colour temperature as mireds.** The discovery carried
+  `clr_temp_kelvin`, which is not a key Home Assistant knows (the abbreviation of
+  `color_temp_kelvin` is `clr_temp_k`), so it was dropped: a light at 4000 K showed as 250 K, and
+  colour temperature commands from Home Assistant were sent in mireds. Now `clr_temp_k`.
+
+Both are changes of the discovery payload only; no topic or payload of the adapter changes.
+
 ## 0.2.2
 
 ### Fixed
