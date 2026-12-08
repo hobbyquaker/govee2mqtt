@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.2
+
+### Fixed
+
+- **Home Assistant threw `ValueError: invalid literal for int() with base 10: 'None'` on every
+  colour temperature of 0.** A light in colour mode reports `color_temp` 0; the discovery's colour
+  temperature template rendered that as `None`, which Home Assistant's light passes to `int()`.
+  The template now renders nothing for 0 (and for a missing value), which Home Assistant skips;
+  with `--no-json-payloads` the plain `0` is compared as a number. The effect template no longer
+  renders `None` for an empty scene either (Home Assistant took it as an effect named "None").
+
 ## 0.2.1
 
 ### Fixed
